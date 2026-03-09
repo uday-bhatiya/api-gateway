@@ -7,6 +7,8 @@ import { requestTracking } from "./middleware/Tracking.js";
 import CircuitBreaker from "opossum";
 import axios from "axios";
 
+import {logger} from "./logger.js";
+
 async function callUserService() {
     const response = await axios.get("http://localhost:3001/users");
     return response.data;
@@ -16,6 +18,24 @@ const breaker = new CircuitBreaker(callUserService, {
     timeout: 3000,
     errorThresholdPercentage: 50,
     resetTimeout: 5000
+});
+
+breaker.on("open", () => {
+    logger.warn({
+        message: "Circuit breaker opened - User service unavailable"
+    });
+});
+
+breaker.on("halfOpen", () => {
+    logger.info({
+        message: "Circuit breaker half-open - Testing user service"
+    });
+});
+
+breaker.on("close", () => {
+    logger.info({
+        message: "Circuit breaker closed - User service recovered"
+    });
 });
 
 breaker.fallback(() => {
@@ -49,11 +69,31 @@ app.get("/", (req, res) => {
 // }));
 
 app.get("/users", Auth, async (req, res) => {
+
+    logger.info({
+        requestId: req.requestId,
+        route: "/users",
+        message: "Request received for users service"
+    });
+
     try {
         const data = await breaker.fire();
 
+        logger.info({
+            requestId: req.requestId,
+            message: "User service responded successfully"
+        });
+
         res.json(data);
     } catch (error) {
+
+        logger.error({
+            requestId: req.requestId,
+            message: "User service request failed",
+            error: error.message
+        });
+
+
         res.status(500).json({
             message: "Gateway error",
         })
@@ -68,5 +108,9 @@ app.get("/orders", Auth, createProxyMiddleware({
 const PORT = 3000;
 
 app.listen(PORT, () => {
-    console.log(`Server is running on PORT:${PORT}`);
+    // console.log(`Server is running on PORT:${PORT}`);
+    logger.info({
+        message: "API Gateway started",
+        port: PORT
+    });
 });

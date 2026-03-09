@@ -1,0 +1,31 @@
+{"level":"info","message":"API Gateway started","port":3000}
+{"level":"info","message":"Request received for users service","requestId":"d7f68bd8-1c6c-44b8-acc7-faf2b4bb1d4e","route":"/users"}
+{"level":"warn","message":"Circuit breaker opened - User service unavailable"}
+{"level":"info","message":"User service responded successfully","requestId":"d7f68bd8-1c6c-44b8-acc7-faf2b4bb1d4e"}
+{"level":"info","message":"Circuit breaker half-open - Testing user service"}
+{"level":"info","message":"API Gateway started","port":3000}
+{"level":"info","message":"Request received for users service","requestId":"e6fede36-354a-472a-9ad4-a5d90aed6c96","route":"/users"}
+{"level":"info","message":"User service responded successfully","requestId":"e6fede36-354a-472a-9ad4-a5d90aed6c96"}
+{"level":"info","message":"API Gateway started","port":3000}
+{"level":"info","message":"Request received for users service","requestId":"90c8badc-e6f8-42a2-8f3a-8e6118c9ad9b","route":"/users"}
+{"level":"warn","message":"Circuit breaker opened - User service unavailable"}
+{"level":"info","message":"User service responded successfully","requestId":"90c8badc-e6f8-42a2-8f3a-8e6118c9ad9b"}
+{"level":"info","message":"Circuit breaker half-open - Testing user service"}
+{"level":"info","message":"API Gateway started","port":3000}
+{"level":"info","message":"Request received for users service","requestId":"af738792-c9f3-4351-addc-a87f77b30ad6","route":"/users"}
+{"level":"warn","message":"Circuit breaker opened - User service unavailable"}
+{"level":"info","message":"User service responded successfully","requestId":"af738792-c9f3-4351-addc-a87f77b30ad6"}
+{"level":"info","message":"Circuit breaker half-open - Testing user service"}
+{"level":"info","message":"Request received for users service","requestId":"0c00b720-4cef-4f36-8ae9-ee5ad64b3796","route":"/users"}
+{"level":"warn","message":"Circuit breaker opened - User service unavailable"}
+{"level":"info","message":"User service responded successfully","requestId":"0c00b720-4cef-4f36-8ae9-ee5ad64b3796"}
+{"level":"info","message":"Circuit breaker half-open - Testing user service"}
+{"level":"info","message":"API Gateway started","port":3000}
+{"level":"info","message":"Request received for users service","requestId":"9831c1b7-1349-4f47-9337-4aabb5659243","route":"/users"}
+{"level":"info","message":"User service responded successfully","requestId":"9831c1b7-1349-4f47-9337-4aabb5659243"}
+{"level":"info","message":"Request received for users service","requestId":"e621ecb4-5f4c-4b48-8de2-7070df113a69","route":"/users"}
+{"level":"info","message":"User service responded successfully","requestId":"e621ecb4-5f4c-4b48-8de2-7070df113a69"}
+{"level":"info","message":"Request received for users service","requestId":"3ce5a780-e17b-4ef6-9527-679f5af82621","route":"/users"}
+{"level":"info","message":"User service responded successfully","requestId":"3ce5a780-e17b-4ef6-9527-679f5af82621"}
+{"level":"info","message":"Request received for users service","requestId":"3ee9948c-135f-4e3e-9c54-2fec490adbe3","route":"/users"}
+{"level":"info","message":"User service responded successfully","requestId":"3ee9948c-135f-4e3e-9c54-2fec490adbe3"}
